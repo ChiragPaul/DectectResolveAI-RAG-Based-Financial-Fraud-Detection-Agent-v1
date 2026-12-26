@@ -1,0 +1,189 @@
+{
+  "generated_at": "2026-12-24T07:43:31.177008+00:00",
+  "evaluation_config": {
+    "source": "both",
+    "limit_per_source": 20,
+    "seed": 42,
+    "warmup_rag": true,
+    "reset_eval_state": false
+  },
+  "simulated_data": true,
+  "disclaimer": "All recovery figures are SIMULATED outcomes computed from synthetic datasets under sandbox execution; they are not real merchant revenue.",
+  "policy_notice": "Policy grounding uses SYNTHETIC merchant policies for RecoverAI evaluation, not official Razorpay policies.",
+  "retrieval_metrics": {
+    "queries": 9,
+    "hit_at_1": 1.0,
+    "hit_at_3": 1.0,
+    "mrr": 1.0,
+    "per_query": [
+      {
+        "query": "How should we handle a temporary payment failure such as a gateway timeout?",
+        "expected": "payment_failure_policy",
+        "retrieved": [
+          "payment_failure_policy",
+          "payment_failure_policy",
+          "retry_policy"
+        ]
+      },
+      {
+        "query": "The payment failed because the customer had insufficient funds.",
+        "expected": "payment_failure_policy",
+        "retrieved": [
+          "payment_failure_policy",
+          "payment_failure_policy",
+          "payment_failure_policy"
+        ]
+      },
+      {
+        "query": "What is the maximum number of retry attempts allowed before stopping?",
+        "expected": "retry_policy",
+        "retrieved": [
+          "retry_policy",
+          "retry_policy",
+          "retry_policy"
+        ]
+      },
+      {
+        "query": "A payment has already failed three times; may we retry it again?",
+        "expected": "retry_policy",
+        "retrieved": [
+          "retry_policy",
+          "retry_policy",
+          "payment_failure_policy"
+        ]
+      },
+      {
+        "query": "The customer opted out of recovery notifications; can we still notify them?",
+        "expected": "customer_notification_policy",
+        "retrieved": [
+          "customer_notification_policy",
+          "customer_notification_policy",
+          "payment_failure_policy"
+        ]
+      },
+      {
+        "query": "This failed transaction is flagged as suspected fraud; what must happen?",
+        "expected": "escalation_policy",
+        "retrieved": [
+          "escalation_policy",
+          "payment_failure_policy",
+          "payment_failure_policy"
+        ]
+      },
+      {
+        "query": "A repeated failure payment of 60000 INR needs handling.",
+        "expected": "escalation_policy",
+        "retrieved": [
+          "escalation_policy",
+          "retry_policy",
+          "retry_policy"
+        ]
+      },
+      {
+        "query": "Within what window must an approved refund be processed?",
+        "expected": "refund_policy",
+        "retrieved": [
+          "refund_policy",
+          "refund_policy",
+          "refund_policy"
+        ]
+      },
+      {
+        "query": "A subscription renewal payment failed; how should it be handled?",
+        "expected": "subscription_policy",
+        "retrieved": [
+          "subscription_policy",
+          "subscription_policy",
+          "payment_failure_policy"
+        ]
+      }
+    ],
+    "corpus_notice": "Policy grounding uses SYNTHETIC merchant policies for RecoverAI evaluation, not official Razorpay policies."
+  },
+  "cohorts": [
+    {
+      "dataset_source": "synthetic",
+      "cohort_size": 20,
+      "baseline": {
+        "cohort_size": 20,
+        "eligible_failed_cases": 17,
+        "revenue_at_risk": 596745.0,
+        "simulated_recovered_revenue": 457280.0,
+        "simulated_label": "simulated_only_not_real_revenue",
+        "recovery_rate": 64.7059,
+        "policy_compliance": 45.0,
+        "duplicate_action_rate": 0.0,
+        "invalid_intervention_rate": 66.6667,
+        "recovery_latency_ms": {
+          "mean": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "cold_start_excluded_mean": 1.0
+        },
+        "stop_reason_accuracy": 85.0
+      },
+      "agent": {
+        "cohort_size": 20,
+        "eligible_failed_cases": 17,
+        "revenue_at_risk": 596745.0,
+        "simulated_recovered_revenue": 99022.0,
+        "simulated_label": "simulated_only_not_real_revenue",
+        "recovery_rate": 58.8235,
+        "policy_compliance": 100.0,
+        "duplicate_action_rate": 0.0,
+        "invalid_intervention_rate": 0.0,
+        "recovery_latency_ms": {
+          "mean": 25.1,
+          "p50": 19.511,
+          "p95": 29.37,
+          "cold_start_excluded_mean": 20.115
+        },
+        "stop_reason_accuracy": 100.0
+      }
+    },
+    {
+      "dataset_source": "kaggle",
+      "cohort_size": 20,
+      "baseline": {
+        "cohort_size": 20,
+        "eligible_failed_cases": 18,
+        "revenue_at_risk": 4484.0,
+        "simulated_recovered_revenue": 1812.64,
+        "simulated_label": "simulated_only_not_real_revenue",
+        "recovery_rate": 38.8889,
+        "policy_compliance": 35.0,
+        "duplicate_action_rate": 0.0,
+        "invalid_intervention_rate": 100.0,
+        "recovery_latency_ms": {
+          "mean": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "cold_start_excluded_mean": 1.0
+        },
+        "stop_reason_accuracy": 80.0
+      },
+      "agent": {
+        "cohort_size": 20,
+        "eligible_failed_cases": 18,
+        "revenue_at_risk": 4484.0,
+        "simulated_recovered_revenue": 2908.1,
+        "simulated_label": "simulated_only_not_real_revenue",
+        "recovery_rate": 61.1111,
+        "policy_compliance": 100.0,
+        "duplicate_action_rate": 0.0,
+        "invalid_intervention_rate": 0.0,
+        "recovery_latency_ms": {
+          "mean": 19.734,
+          "p50": 19.579,
+          "p95": 21.652,
+          "cold_start_excluded_mean": 19.497
+        },
+        "stop_reason_accuracy": 90.0
+      }
+    }
+  ],
+  "overall": {
+    "agent_recovery_rate_across_cohorts": 59.9673,
+    "note": "Per-source blocks are never blended; this value averages labeled cohort rates only."
+  }
+}
