@@ -19,16 +19,18 @@ export default function App() {
   const [drawerTransactionId, setDrawerTransactionId] = useState("");
 
   useEffect(() => {
-    let cancelled = false;
-    getEvaluationReport()
+    const controller = new AbortController();
+    getEvaluationReport({ signal: controller.signal })
       .then((body) => {
-        if (!cancelled) setReport(body);
+        setReport(body);
       })
       .catch((error) => {
-        if (!cancelled) setReportError(error.message);
+        if (error.name !== "AbortError") {
+          setReportError(error.message);
+        }
       });
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, []);
 

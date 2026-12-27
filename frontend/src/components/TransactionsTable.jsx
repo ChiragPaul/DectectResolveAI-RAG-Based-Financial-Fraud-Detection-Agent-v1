@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { listTransactions, runRecovery } from "../api.js";
 
 const SOURCE_OPTIONS = [
@@ -44,31 +44,45 @@ export default function TransactionsTable({ onInspect }) {
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [runStatus, setRunStatus] = useState({ transactionId: "", message: "", kind: "" });
+  const listAbortRef = useRef(null);
 
   const fetchPage = useCallback(async () => {
+    listAbortRef.current?.abort();
+    const controller = new AbortController();
+    listAbortRef.current = controller;
+
     setLoading(true);
     setLoadError("");
     try {
-      const body = await listTransactions({
-        source: source || undefined,
-        paymentStatus: paymentStatus || undefined,
-        failureCategory: failureCategory || undefined,
-        limit: PAGE_SIZE,
-        offset,
-      });
+      const body = await listTransactions(
+        {
+          source: source || undefined,
+          paymentStatus: paymentStatus || undefined,
+          failureCategory: failureCategory || undefined,
+          limit: PAGE_SIZE,
+          offset,
+        },
+        { signal: controller.signal },
+      );
       setRows(body.transactions || []);
       setTotal(body.total || 0);
     } catch (error) {
+      if (error.name === "AbortError") return;
       setRows([]);
       setTotal(0);
       setLoadError(error.message);
     } finally {
-      setLoading(false);
+      if (listAbortRef.current === controller) {
+        setLoading(false);
+      }
     }
   }, [source, paymentStatus, failureCategory, offset]);
 
   useEffect(() => {
     fetchPage();
+    return () => {
+      listAbortRef.current?.abort();
+    };
   }, [fetchPage]);
 
   async function handleRunRecovery(transactionId) {

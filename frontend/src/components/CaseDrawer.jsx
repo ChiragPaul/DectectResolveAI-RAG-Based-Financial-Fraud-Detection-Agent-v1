@@ -9,16 +9,18 @@ export default function CaseDrawer({ transactionId, onClose }) {
     setAudit(null);
     setError("");
     if (!transactionId) return;
-    let cancelled = false;
-    getRecoveryAudit(transactionId)
+    const controller = new AbortController();
+    getRecoveryAudit(transactionId, { signal: controller.signal })
       .then((body) => {
-        if (!cancelled) setAudit(body);
+        setAudit(body);
       })
       .catch((fetchError) => {
-        if (!cancelled) setError(fetchError.message);
+        if (fetchError.name !== "AbortError") {
+          setError(fetchError.message);
+        }
       });
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [transactionId]);
 
